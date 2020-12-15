@@ -1,4 +1,3 @@
-# Docker Hub Rate Limit
 This script exports two metrics to monitor the dockerhub rate limit usage.
 
 https://about.gitlab.com/blog/2020/11/18/docker-hub-rate-limit-monitoring/
