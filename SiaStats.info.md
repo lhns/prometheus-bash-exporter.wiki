@@ -1,4 +1,3 @@
-# SiaStats.info
 This script exports metrics from [SiaStats.info](https://siastats.info)
 
 ## Script
