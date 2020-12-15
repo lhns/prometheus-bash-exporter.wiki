@@ -1,3 +1,4 @@
 Welcome to the prometheus-bash-exporter wiki!
 
-Here we collect several scripts to monitor various things.
+This wiki contains a collection of scripts to monitor various things:
+- [Docker Hub Rate Limit](https://github.com/LolHens/prometheus-bash-exporter/wiki/Docker-Hub-Rate-Limit)
