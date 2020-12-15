@@ -1,4 +1,3 @@
-# Sia Host
 This script exports various metrics of the sia host.
 
 ## Script
