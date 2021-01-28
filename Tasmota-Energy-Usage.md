@@ -2,8 +2,15 @@ This script exports [Tasmota](https://github.com/arendst/Tasmota) power sensor m
 
 ## Metrics
 ```
-dockerhub_ratelimit_limit 100
-dockerhub_ratelimit_remaining 5
+tasmota_power_total{netaddress="1.2.3.4"} 0.001
+tasmota_power_yesterday{netaddress="1.2.3.4"} 0.001
+tasmota_power_today{netaddress="1.2.3.4"} 0.001
+tasmota_power_power{netaddress="1.2.3.4"} 160
+tasmota_power_apparentpower{netaddress="1.2.3.4"} 200
+tasmota_power_reactivepower{netaddress="1.2.3.4"} 80
+tasmota_power_factor{netaddress="1.2.3.4"} 1.00
+tasmota_power_voltage{netaddress="1.2.3.4"} 230
+tasmota_power_current{netaddress="1.2.3.4"} 0.8
 ```
 
 ## Script
