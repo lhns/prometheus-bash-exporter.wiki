@@ -6,3 +6,4 @@ This wiki contains a collection of scripts to monitor various things. Feel free 
 - [Docker Hub Rate Limit](https://github.com/LolHens/prometheus-bash-exporter/wiki/Docker-Hub-Rate-Limit)
 - [Sia Host](https://github.com/LolHens/prometheus-bash-exporter/wiki/Sia-Host)
 - [SiaStats.info](https://github.com/LolHens/prometheus-bash-exporter/wiki/SiaStats.info)
+- [Tasmota Energy Usage](https://github.com/LolHens/prometheus-bash-exporter/wiki/Tasmota-Energy-Usage)
