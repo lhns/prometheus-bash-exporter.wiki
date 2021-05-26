@@ -10,7 +10,7 @@ dockerhub_ratelimit_remaining 5
 
 ## Script
 ```sh
-IMAGE="ratelimitpreview/test"; curl -sSf --head -H "Authorization: Bearer $(curl -sSf "https://auth.docker.io/token?service=registry.docker.io&scope=repository:$IMAGE:pull" | jq -r .token)" https://registry-1.docker.io/v2/$IMAGE/manifests/latest | jq -Rsr 'split("\n")|map(select(test("^RateLimit"))|split(";")[0]|split(": *"; "")|"dockerhub_\(.[0]|ascii_downcase|gsub("[^a-z]"; "_")) \(.[1])")[]'
+IMAGE="ratelimitpreview/test"; curl -sSf --head -H "Authorization: Bearer $(curl -sSf "https://auth.docker.io/token?service=registry.docker.io&scope=repository:$IMAGE:pull" | jq -r .token)" https://registry-1.docker.io/v2/$IMAGE/manifests/latest | jq -Rsr 'split("\n")|map(ascii_downcase|select(test("^ratelimit"))|split(";")[0]|split(": *"; "")|"dockerhub_\(.[0]|gsub("[^a-z]"; "_")) \(.[1])")[]'
 ```
 
 ## Docker Stack
@@ -21,6 +21,6 @@ services:
   dockerhub-exporter:
     image: ghcr.io/lolhens/prometheus-bash-exporter
     environment:
-      SCRIPT_METRICS: 'IMAGE="ratelimitpreview/test"; curl -sSf --head -H "Authorization: Bearer $$(curl -sSf "https://auth.docker.io/token?service=registry.docker.io&scope=repository:$$IMAGE:pull" | jq -r .token)" https://registry-1.docker.io/v2/$$IMAGE/manifests/latest | jq -Rsr ''split("\n")|map(select(test("^RateLimit"))|split(";")[0]|split(": *"; "")|"dockerhub_\(.[0]|ascii_downcase|gsub("[^a-z]"; "_")) \(.[1])")[]'''
+      SCRIPT_METRICS: 'IMAGE="ratelimitpreview/test"; curl -sSf --head -H "Authorization: Bearer $$(curl -sSf "https://auth.docker.io/token?service=registry.docker.io&scope=repository:$$IMAGE:pull" | jq -r .token)" https://registry-1.docker.io/v2/$$IMAGE/manifests/latest | jq -Rsr ''split("\n")|map(ascii_downcase|select(test("^ratelimit"))|split(";")[0]|split(": *"; "")|"dockerhub_\(.[0]|gsub("[^a-z]"; "_")) \(.[1])")[]'''
       CACHE_METRICS: '2min'
 ```
